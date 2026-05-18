@@ -41,12 +41,14 @@ export const QuestionProvider = ({ children }) => {
     return userAnswer?.answer == correctAnswer;
   };
 
-  const caculateScore = () => {
+  const calculateScore = () => {
     let score = 0;
     userAnswers.forEach((answer) => {
+      const question = questions.find((question) => question.id == answer.id);
+
       if (
-        answer.answer ==
-        questions.find((question) => question.id == answer.id).answer
+        question &&
+        answer.answer == question.answer
       ) {
         score += 1;
       }
@@ -62,7 +64,7 @@ export const QuestionProvider = ({ children }) => {
     decideAnswer,
     userAnswers,
     setUserAnswers,
-    caculateScore,
+    calculateScore,
   };
 
   return (
