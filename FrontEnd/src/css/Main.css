@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --gradient: linear-gradient(to right, #E65895, #BC6BE8);
+    --primary-color: #393F6E;
+    --text-color: #E2E4F3;
+    --bg-color: #343964;
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Be Vitenam Pro", sans-serif;
+    font-size: 16px;
+    color: var(--text-color);
+
+    background: url("../resources/bg.jpg") center/cover no-repeat;
+
+    @media screen and (min-width:756px) {
+        font-size: 20px;
+    }
+}
+
+#root {
+    width: 90%;
+    max-width: 700px;
+    min-height: 100vh;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+}
+
+.App {
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+main {
+    width: 100%;
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    padding: 20px 0px;
+
+    @media screen and (min-width:640px) {
+        padding: 70px 0px;
+    }
+}

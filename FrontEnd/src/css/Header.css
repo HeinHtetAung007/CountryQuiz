@@ -1,0 +1,25 @@
+header {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+
+    h1 {
+        font-size: 1.3rem;
+        font-weight: 500;
+
+        @media screen and (min-width: 640px) {
+            font-weight: 600;
+        }
+    }
+
+    .scoreDisplay {
+        font-size: 0.8rem;
+        background: var(--gradient);
+        display: grid;
+        place-content: center;
+        padding: 5px 10px;
+        border-radius: 20px
+    }
+}
