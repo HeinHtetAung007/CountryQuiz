@@ -1,8 +1,14 @@
 import useQuestionContext from "../context/useQuestionContext";
 import "../css/Nav.css";
+import { useStoreState, useStoreActions } from "easy-peasy";
 
-const Nav = ({ questions, setQuestionNo, questionNo }) => {
-  const { isAnswered } = useQuestionContext();
+const Nav = () => {
+  const questions = useStoreState((state) => state.questions);
+  const questionNo = useStoreState((state) => state.questionNo);
+  const isAnswered = useStoreState((state) => state.isAnswered);
+
+  const setQuestionNo = useStoreActions((actions) => actions.setQuestionNo);
+
   const handleNavigation = (id) => {
     setQuestionNo(id);
   };

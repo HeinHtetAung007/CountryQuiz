@@ -3,14 +3,22 @@ import Header from "./components/Header";
 import Nav from "./components/Nav";
 import Congrats from "./pages/Congrats";
 import useQuestionContext from "./context/useQuestionContext";
-import { useState } from "react";
+import { useEffect } from "react";
+
+import { useStoreState, useStoreActions } from "easy-peasy";
 
 function App() {
-  const [questionNo, setQuestionNo] = useState("1");
-  const { questions, error, isLoading, userAnswers } = useQuestionContext();
-  const question = questions?.find((question) => question.id == questionNo);
-  const answeredAll =
-    userAnswers.length == questions.length && questions.length > 0;
+  const loadQuestions = useStoreActions((actions) => actions.loadQuestions);
+  const getQuestionByNo = useStoreState((state) => state.getQuestionByNo);
+  const error = useStoreState((state) => state.error);
+  const isLoading = useStoreState((state) => state.isLoading);
+  const answeredAll = useStoreState((state) => state.answeredAll);
+
+  useEffect(() => {
+    loadQuestions();
+  }, []);
+
+  const question = getQuestionByNo();
 
   return (
     <div className="App">
@@ -22,11 +30,7 @@ function App() {
             {error && <p>{error}</p>}
             {question && (
               <>
-                <Nav
-                  questionNo={questionNo}
-                  setQuestionNo={setQuestionNo}
-                  questions={questions}
-                />
+                <Nav />
                 <Question question={question} />
               </>
             )}

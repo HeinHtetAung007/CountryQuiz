@@ -1,8 +1,10 @@
 import "../css/Question.css";
-import useQuestionContext from "../context/useQuestionContext";
+import { useStoreState, useStoreActions } from "easy-peasy";
 
 const Question = ({ question }) => {
-  const { isAnswered, userAnswers, setUserAnswers } = useQuestionContext();
+  const isAnswered = useStoreState((state) => state.isAnswered);
+  const userAnswers = useStoreState((state) => state.userAnswers);
+  const setUserAnswers = useStoreActions((actions) => actions.setUserAnswers);
 
   const answered = isAnswered(question.id);
   const userAnswer = userAnswers.find(
@@ -16,7 +18,7 @@ const Question = ({ question }) => {
       id: question.id,
       answer: choice,
     };
-    setUserAnswers((prev) => [...prev, newAnswer]);
+    setUserAnswers([...userAnswers, newAnswer]);
   };
 
   return (
